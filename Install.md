@@ -1,19 +1,9 @@
 Install
 =======
+Installing from PPA
+---------------------
 
-pam_usb is included in most Linux distributions out there.
-
-If you happen to run Ubuntu or Debian, run:
-
-    # apt-get install libpam-usb pamusb-tools
-
-Gentoo (You may need to unmask `sys-auth/pam_usb` or use `--automask-write`):
-
-    # emerge pam_usb
-
-Arch Linux(it's in the AUR as [pam_usb](https://aur.archlinux.org/packages/pam_usb/)  :
-
-    #yaourt -S pam_usb
+to be done
 
 Compiling from source
 ---------------------
@@ -22,3 +12,9 @@ Before proceeding, make sure all dependencies are installed: libxml2, pam, udisk
 
     $ make
     # make install
+
+Compiling and installing deb
+---------------------
+Like "Compiling from source", but instead of `make install` run `make deb`. Afterwards you will find the deb in the directory above your source directory.
+
+This additionally requires debhelper and dh-systemd.
