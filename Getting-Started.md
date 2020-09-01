@@ -24,7 +24,7 @@ Once you've connected your USB device to the computer, use pamusb-conf to add it
     Model           : Cruzer Titanium
     Serial          : SNDKXXXXXXXXXXXXXXXX
     Volume UUID     : 6F6B-42FC (/dev/sda1)
-    Save to /etc/pamusb.conf ?
+    Save to /etc/security/pam_usb.conf ?
     [Y/n] y
     Done.
 
@@ -37,7 +37,7 @@ Next, configure users you want to be able to authenticate with pam_usb:
     * Using "MyDevice" (only option)
     User            : root
     Device          : MyDevice
-    Save to /etc/pamusb.conf ?
+    Save to /etc/security/pam_usb.conf ?
     [Y/n] y
     Done.
 
@@ -96,72 +96,12 @@ The pam_usb agent (pamusb-agent) allows you to automatically execute commands
 upon locking and unlocking events. Those events are generated when you insert or
 remove your authentication device.
 To configure the commands, you have to edit pam_usb's configuration file
-(/etc/pamusb.conf) and add agent entries into your user section.
+(/etc/security/pam_usb.conf) and add agent entries into your user section.
 
 For instance, you could automatically start your screensaver as soon as you
 remove the device, and deactivate it when you plug the device back.
 
-DBUS (FreeDesktop.org specification):
-
-```xml
-<user id="scox">
-  <device>MyDevice</device>
-  <agent event="lock">dbus-send --session --dest=org.freedesktop.ScreenSaver --type=method_call --print-reply /ScreenSaver org.freedesktop.ScreenSaver.Lock</agent>
-  <agent event="unlock">dbus-send --session --dest=org.freedesktop.ScreenSaver --type=method_call --print-reply /ScreenSaver org.freedesktop.ScreenSaver.SetActive boolean:false</agent>
-</user>
-```
-
-GNOME (gnome-screensaver):
-
-```xml
-<user id="scox">
-  <device>MyDevice</device>
-  <agent event="lock">gnome-screensaver-command --lock</agent>
-  <agent event="unlock">gnome-screensaver-command --deactivate</agent>
-</user>
-```
-
-KDE (kscreensaver):
-
-```xml
-<user id="scox">
-  <device>MyDevice</device>
-  <agent event="lock">dcop kdesktop KScreensaverIface lock</agent>
-  <agent event="unlock">dcop kdesktop KScreensaverIface quit</agent>
-</user>
-```
-
-You can execute more commands by adding extra `<agent>` entries.
-
-    $ pamusb-agent
-    pamusb-agent[18329]: pamusb-agent up and running.
-    pamusb-agent[18329]: Watching device "MyDevice" for user "scox"
-    pamusb-agent[18329]: Device "MyDevice" has been removed, locking down user
-    "scox"...
-    pamusb-agent[18329]: Running "gnome-screensaver-command --lock"
-    pamusb-agent[18329]: Locked.
-    pamusb-agent[18329]: Device "MyDevice" has been inserted. Performing
-    verification...
-    pamusb-agent[18329]: Executing "/usr/bin/pamusb-check --quiet
-    --config=/etc/pamusb.conf --service=pamusb-agent scox"
-    pamusb-agent[18329]: Authentication succeeded. Unlocking user "scox"...
-    pamusb-agent[18329]: Running "gnome-screensaver-command --deactivate"
-    pamusb-agent[18329]: Unlocked.
-
-Depending on your desktop environment, you have to add pamusb-agent to the list
-of autostarted applications so it will be started automatically.
-
-GNOME:
-
-- Open System -> Preferences -> Sessions
-- Select Startup Programs and press Add
-- Enter pamusb-agent and press OK
-- Press Close
-
-KDE:
-
-    cd ~/.kde/Autostart
-    ln -s /usr/bin/pamusb-agent pamusb-agent
+You can find details in [the "Agent" section of Configuration](https://github.com/mcdope/pam_usb/wiki/Configuration#agent)
 
 Fine Tuning
 -----------
