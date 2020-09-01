@@ -32,4 +32,5 @@ This additionally requires debhelper, devscripts and dh-systemd.
 Installing from PPA
 ---------------------
 
-to be done
+* Add the repo with `sudo add-apt-repository ppa:tobiasbaeumer/libpam-usb`
+* Run `sudo apt-get update` followed by `sudo apt-get install libpam-usb`
