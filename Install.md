@@ -21,7 +21,7 @@ Compiling from source
     $ make
     # make install
 
-When compiling from source you won't get the auto-config of the debian package. See [Configuration](https://github.com/mcdope/pam_usb/wiki/Configuration) to configure your  setup.
+When compiling from source you won't get the auto-config of the debian package. See [Getting started](Getting-Started) or [Configuration](https://github.com/mcdope/pam_usb/wiki/Configuration) to configure your setup.
 
 Compiling and installing deb
 ---------------------
