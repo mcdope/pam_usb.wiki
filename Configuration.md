@@ -128,6 +128,10 @@ Be aware that this reduces security if you have `one_time_pads` disabled since t
 
 ### Agent
 
+The agent is to be run as system service. If you installed by using the debian package it will automatically be configured as
+systemd service unit. In case you use another init / service management you will need to set it up yourself before any event
+configuration will take effect.
+
 
 | Name  |   Type    |                                             Description                                                         |
 |-------|-----------|-----------------------------------------------------------------------------------------------------------------|
