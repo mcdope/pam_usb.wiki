@@ -139,27 +139,27 @@ The syntax is the following:
     <!-- When the user "scox" removes the usb device, lock the screen and pause
     beep-media-player -->
     <agent event="lock">
-		<env>DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus</env>
-		<env>HOME=/home/scox</env>
-		<cmd>gnome-screensaver-command --lock</cmd>
-		<cmd>sleep 5</cmd>
-		<cmd>pkill -SIGSTOP -u 1000</cmd>
-	</agent>
+        <env>DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus</env>
+        <env>HOME=/home/scox</env>
+        <cmd>gnome-screensaver-command --lock</cmd>
+        <cmd>sleep 5</cmd>
+        <cmd>pkill -SIGSTOP -u 1000</cmd>
+    </agent>
     <agent event="lock">
-		<cmd>beep-media-player --pause</cmd>
-	</agent>
+        <cmd>beep-media-player --pause</cmd>
+    </agent>
 
     <!-- Resume operations when the usb device is plugged back and authenticated -->
     <agent event="unlock">
-		<env>DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus</env>
-		<env>HOME=/home/scox</env>
-		<cmd>pkill -SIGCONT -u 1000</cmd>
-		<cmd>sleep 5</cmd>
-		<cmd>gnome-screensaver-command --deactivate</cmd>
-	</agent>
+        <env>DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus</env>
+        <env>HOME=/home/scox</env>
+        <cmd>pkill -SIGCONT -u 1000</cmd>
+        <cmd>sleep 5</cmd>
+        <cmd>gnome-screensaver-command --deactivate</cmd>
+    </agent>
     <agent event="unlock">
-		<cmd>beep-media-player --play</cmd>
-	</agent>
+        <cmd>beep-media-player --play</cmd>
+    </agent>
 </user>
 ```
 
