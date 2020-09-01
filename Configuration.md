@@ -136,8 +136,7 @@ The syntax is the following:
 <user id="scox">
     <device>MyDevice</device>
 
-    <!-- When the user "scox" removes the usb device, lock the screen and pause
-    beep-media-player -->
+    <!-- When the user "scox" removes the usb device, lock the screen and pause beep-media-player -->
     <agent event="lock">
         <env>DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus</env>
         <env>HOME=/home/scox</env>
