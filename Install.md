@@ -29,8 +29,7 @@ Like "Compiling from source", but instead of `make install` run `make deb`. Afte
 
 This additionally requires debhelper, devscripts and dh-systemd.
 
-Installing from PPA
+Installing from repository
 ---------------------
 
-* Add the repo with `sudo add-apt-repository ppa:tobiasbaeumer/libpam-usb`
-* Run `sudo apt-get update` followed by `sudo apt-get install libpam-usb`
+There is an APT repository with prebuilt deb packages available. You can find it at https://apt.mcdope.org/.
