@@ -7,13 +7,13 @@ Requirements
 ---------------------
 Before proceeding, make sure all dependencies are installed: 
 * libxml2-dev
-* libpam0g-de
+* libpam0g-dev
 * libudisks2-dev
 * libglib2.0-dev
 * gir1.2-udisks-2.0
 * python3
 
-... for copy 'n paste comfort: `sudo apt install libxml2-dev libpam0g-de libudisks2-dev libglib2.0-dev gir1.2-udisks-2.0 python3`
+... for copy 'n paste comfort: `sudo apt install libxml2-dev libpam0g-dev libudisks2-dev libglib2.0-dev gir1.2-udisks-2.0 python3`
 
 Compiling from source
 ---------------------
