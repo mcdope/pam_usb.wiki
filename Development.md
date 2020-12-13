@@ -1,1 +1,32 @@
-Here you find some articles related to developing, building a Debian package or running the test suite etc.
+Here you find some infos related to developing, building a Debian package or running the test suite etc.
+
+# Using the test suite when forking
+There is a Github action defined to auto-execute the "can-actually-be-used" test suite on a Debian based system.  It's not perfect, and doesn't test every thing possible - but, it's the best we have for now. It verifies the config tools are working and result in a working authentication.
+
+It uses three Github secrets as configuration values to provide host, user and password for executing. Your user should use a really good password, since we gonna allow it quite some passwordless sudo requests.
+
+The test suite can't be executed directly on Githubs runners because their kernel doesn't have `USB_GADGET` support. That's why you need to provide your own environment having that kernel option. 
+
+The secrets you need to provide, either at repository or organization level, are:
+* TEST_RUNNER_HOST
+* TEST_RUNNER_USER
+* TEST_RUNNER_PASS
+
+Additionally the environment used to run the testsuite should have a nopasswd sudoers config to allow the user used to execute the tests can do the required actions. I'm using this config, saved as `/etc/sudoers.d/somefilename`:
+
+Note that you need to replace `USERNAME` and `HOSTNAME` with the actual values of your environment
+
+    USERNAME HOSTNAME = (root) NOPASSWD: /usr/bin/apt
+    USERNAME HOSTNAME = (root) NOPASSWD: /usr/bin/pamusb-conf
+    USERNAME HOSTNAME = (root) NOPASSWD: /usr/bin/pamusb-check
+    USERNAME HOSTNAME = (root) NOPASSWD: /usr/sbin/modprobe
+    USERNAME HOSTNAME = (root) NOPASSWD: /usr/sbin/sfdisk
+    USERNAME HOSTNAME = (root) NOPASSWD: /usr/bin/mount
+    USERNAME HOSTNAME = (root) NOPASSWD: /usr/bin/umount
+    USERNAME HOSTNAME = (root) NOPASSWD: /usr/sbin/mkfs.vfat
+    USERNAME HOSTNAME = (root) NOPASSWD: /usr/bin/sed
+
+# Using the test suite locally
+To execute the test suite locally, you need to have a kernel having USB_GADGET and need to execute `setup-test-requirements.sh` once. That script will install the dummy-hcd module, create the fakestick image etc. After that you can execute the tests by running `run-tests.sh`. 
+
+Note that you should do that with a dedicated user. Also tests are intended to be run in a clean enviroment, the Github action is cleaning stuff up for itself but if you run the tests locally you need to do so on your own. You can see the action yml to see the steps required. 
