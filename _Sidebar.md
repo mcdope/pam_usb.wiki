@@ -1,1 +1,3 @@
-# Development
+### Development
+
+* Auto-run tests
