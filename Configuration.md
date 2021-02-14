@@ -42,21 +42,11 @@ The syntax is the following:
 | `color_log`            | Boolean | `true`              | Enable colored output                                            |
 | `one_time_pad`         | Boolean | `true`              | Enable the use of one time device-associated pad files           |
 | `deny_remote`          | Boolean | `true`              | Deny access from remote host (SSH)                               |
-| `unknown_pts_as_local` | Boolean | `false`             | Assume sessions from pseudo terminals to be local if not in utmp |
 | `probe_timeout`        | Time    | `10s`               | Time to wait for the volume to be detected                       |
 | `pad_expiration`       | Time    | `1h`                | Time between pad file regeneration                               |
 | `hostname`             | String  | Computer's hostname | Must be unique accross computers using the same device           |
 | `system_pad_directory` | String  | `.pamusb`           | Relative path to the user's home used to store one time pads     |
 | `device_pad_directory` | String  | `.pamusb`           | Relative path to the device used to store one time pad files     |
-
-### Note about `unknown_pts_as_local`
-
-If you set this option to `true` you gain working sudo in some terminal emulators where it usually doesn't work if `deny_remote`
-is `true` (which is the default). However, this has a massive sideeffect you should be aware of. In case someone connects via ssh
-to your computer as userX, and userX has a device configured and plugged in, he can issue sudo commands from some virtual terminals 
-which shouldn't be possible since `deny_remote` is set to `true`. See issue https://github.com/mcdope/pam_usb/issues/39 for an example case. 
-But this would still require the attacker to have the password, or worse: the private key, of userX. So if you have a good security hygiene
-it should be safe to enable `unknown_pts_as_local` if you ask me. But don't say you haven't been warned.
 
 ### Example:
 
