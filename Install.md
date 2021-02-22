@@ -12,8 +12,10 @@ Before proceeding, make sure all dependencies are installed:
 * libglib2.0-dev
 * gir1.2-udisks-2.0
 * python3
+* python3-gi
 
-... for copy 'n paste comfort: `sudo apt install libxml2-dev libpam0g-dev libudisks2-dev libglib2.0-dev gir1.2-udisks-2.0 python3`
+
+... for copy 'n paste comfort: `sudo apt install libxml2-dev libpam0g-dev libudisks2-dev libglib2.0-dev gir1.2-udisks-2.0 python3 python3-gi`
 
 Compiling from source
 ---------------------
