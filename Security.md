@@ -8,6 +8,8 @@ Note: you shouldn't use XDMCP these days anyway...
 
 # Warning about remote access (ssh etc)
 
-In the past there have been ways to circumvent the local check (see issue #51 and also the "cup of tee"). I'm confident that all known ways are fixed now. But I need to underline "known"... I'm no security expert and it's very well possible that there are still ways to circumvent the checks. 
+In the past there have been ways to circumvent the local check (see issue [#51](https://github.com/mcdope/pam_usb/issues/51) and also the "[cup of tee](https://github.com/mcdope/pam_usb/issues/39)"). I'm confident that all known ways are fixed now. But I need to underline "known"... I'm no security expert and it's very well possible that there are still ways to circumvent the checks. 
 
 Of course that would require the attacker to have gained access to an already configured user in which case you most likely have other problems anyway.
+
+Kudos to [@Fuseteam](https://github.com/Fuseteam) for extensive testing, breaking and reporting.
