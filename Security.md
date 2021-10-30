@@ -14,6 +14,6 @@ In the past there have been ways to circumvent the local check (see issue [#51](
 
 It's not possible to detect the proper session tty in all cases when using PolicyKit. So it was whitelisted in issue #75. This means `pkexec` calls will never be checked for "remoteness"!
 
-Of course  would require the attacker to have gained access to an already configured user in which case you most likely have other problems anyway.
+Of course all of that would require the attacker to have gained access to an already configured user in which case you most likely have other problems anyway.
 
 Kudos to [@Fuseteam](https://github.com/Fuseteam) for extensive testing, breaking and reporting.
