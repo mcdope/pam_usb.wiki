@@ -10,10 +10,10 @@ Note: you shouldn't use XDMCP these days anyway...
 
 In the past there have been ways to circumvent the local check (see issue [#51](https://github.com/mcdope/pam_usb/issues/51) and also the "[cup of tee](https://github.com/mcdope/pam_usb/issues/39)"). I'm confident that all known ways are fixed now. But I need to underline "known"... I'm no security expert and it's very well possible that there are still ways to circumvent the checks. 
 
+Kudos to [@Fuseteam](https://github.com/Fuseteam) for extensive testing, breaking and reporting.
+
 ## "Sub-Warning" about PolicyKit in this context
 
 It's not possible to detect the proper session tty in all cases when using PolicyKit. So it was whitelisted in issue #75. This means `pkexec` calls will never be checked for "remoteness"!
 
 Of course all of that would require the attacker to have gained access to an already configured user in which case you most likely have other problems anyway.
-
-Kudos to [@Fuseteam](https://github.com/Fuseteam) for extensive testing, breaking and reporting.
