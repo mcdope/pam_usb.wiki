@@ -60,7 +60,8 @@ Setting up the PAM module
 
 To add pam_usb into the system authentication process, we need to edit `/etc/pam.d/common-auth`
     
-    NOTE: If you are using RedHat, Arch or Fedora this file can be known as /etc/pam/system-auth.
+    NOTE: If you are using RedHat, Arch or Fedora this file can be known as `/etc/pam.d/system-auth`.  
+    Some distributions also require you to additionally insert the line into `/etc/pam.d/password-auth`.
 
 Your default PAM common-auth configuration should include the following line:
 
