@@ -31,7 +31,7 @@ Compiling from source
 ---------------------
 
     $ make
-    # make install
+    # sudo make install
 
 When compiling from source you won't get the auto-config of the debian package. See [Getting started](Getting-Started) or [Configuration](https://github.com/mcdope/pam_usb/wiki/Configuration) to configure your setup.
 
@@ -44,4 +44,4 @@ This additionally requires debhelper, devscripts and dh-systemd.
 Installing from repository
 ---------------------
 
-There is an APT repository with prebuilt deb packages available. You can find it at https://apt.mcdope.org/.
+There is an APT repository with prebuilt deb packages available. You can find it at https://apt.mcdope.org/. For Fedora there are currently no prebuilt packages, for Arch you can see the [AUR Wiki](https://aur.archlinux.org/packages/pam_usb/).
