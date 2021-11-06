@@ -104,6 +104,20 @@ remove the device, and deactivate it when you plug the device back.
 
 You can find details in [the "Agent" section of Configuration](https://github.com/mcdope/pam_usb/wiki/Configuration#agent)
 
+Auto-unlock your GNOME keyring
+------------------------------
+Note: this is an experimental feature not available in the master branch / published build. You can get a prebuild deb package of this feature at https://www.dropbox.com/s/9a86qmcps7buu7q/libpam-usb_0.8.1_issue11_gnomekeyring_amd64.deb?dl=0.
+
+You should think twice if you want to enable this feature. To use it you need to put your keyring password in cleartext into your home directory. The tool will only work if that file has permissions only for the owner, however - anyone with root/sudo access will still be able to read it. Keep that in mind before using this feature.
+
+If you still want to use it, you will have to do four things:
+* create `.keyring_unlock_password` in your home directory
+* in that file you put `UNLOCK_PASSWORD="your_password"` (including the quotes)
+* set permissions so only yourself (and root) can read the file by running `chmod 0600 ~/.keyring_unlock_password`
+* create an autostart entry in GNOME for `/usr/bin/pamusb-keyring-unlock-gnome`
+
+
+
 Fine Tuning
 -----------
 
