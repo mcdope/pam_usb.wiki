@@ -116,6 +116,8 @@ If you still want to use it, you will have to do four things:
 * set permissions so only yourself (and root) can read the file by running `chmod 0600 ~/.keyring_unlock_password`
 * create an autostart entry in GNOME for `/usr/bin/pamusb-keyring-unlock-gnome`
 
+The file can also be placed on the authentication device, but ~ is tried first. 
+
 
 
 Fine Tuning
