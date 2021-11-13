@@ -51,6 +51,6 @@ You can enable debug messages only for a specific user, device or service.
 Getting 'Access denied' on graphical terminals / when using agent
 --------------
 
-This can happen if `deny_remote` is enabled, but `unknown_pts_as_local` is not. It is caused by non-login-shells (or processes launched from them) having no entry in utmp for their tty or them having no tty at all. See issue #8 (https://github.com/mcdope/pam_usb/issues/8) for more information. 
+Most times this is caused by pamusb not being able to determine your login/session tty. This shouldn't happen with current builds since we support multiple ways to determine it by now. 
 
-To fix this make sure to enable not only `deny_remote` but also `unknown_pts_as_local` (this is the default).
+But if it does: please create an issue which should contain the output of `w` and `pamusb-check --debug <yourusername>`. Please also specify your distribution and desktop environment used.
