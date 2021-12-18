@@ -25,7 +25,7 @@ Requirements (Fedora based)
 * glib2-devel 
 * python3-gobject
 
-... for copy 'n paste comfort: `sudo dnf install libxml2-devel pam-devel libudisks2-devel glib2-devel python3-gobject3-gi`
+... for copy 'n paste comfort: `sudo dnf install libxml2-devel pam-devel libudisks2-devel glib2-devel python3-gobject`
 
 Compiling from source
 ---------------------
