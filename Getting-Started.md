@@ -106,7 +106,6 @@ You can find details in [the "Agent" section of Configuration](https://github.co
 
 Auto-unlock your GNOME keyring
 ------------------------------
-Note: this is an experimental feature not available in the master branch / published build. You can get a prebuild deb package of this feature at https://www.dropbox.com/s/izd8sd7t13sixtr/libpam-usb_0.8.1_issue11_gnomekeyring_rev3_amd64.deb?dl=0.
 
 You should think twice if you want to enable this feature. To use it you need to put your keyring password in cleartext into your home directory. The tool will only work if that file has permissions only for the owner, however - anyone with root/sudo access will still be able to read it. Keep that in mind before using this feature.
 
