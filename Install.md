@@ -49,14 +49,23 @@ Packaging is done in Docker containers so will have to set that up first. Also m
 ---------------------
 Run `make build-debian`. Afterwards you will find the created deb package in the `.build` directory.
 
-This requires only Docker since everything will be done in the container.
+This requires only Docker since everything will be done in the container. You could also run `make deb` to build the package locally, but you will have to work out the dependencies yourself then.
 
 
 ### Create .rpm
 ---------------------
 Run `make build-fedora`. Afterwards you will find the created rpm package in the `.build` directory.
 
-This requires only Docker since everything will be done in the container.
+This requires only Docker since everything will be done in the container. You could also run `make rpm` to build the package locally, but you will have to work out the dependencies yourself then.
+
+
+### Create .zst
+---------------------
+Run `make build-arch`. Afterwards you will find the created zst package in the `.build` directory.
+
+This requires only Docker since everything will be done in the container. You could also run `make zst` to build the package locally, but you will have to work out the dependencies yourself then.
+
+Note: zst packaging support is still experimental and not yet merged, see branch `add-arch-build-target` / [PR #133](https://github.com/mcdope/pam_usb/pull/133) 
 
 
 Installing from repository
