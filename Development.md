@@ -3,7 +3,7 @@ Here you find some infos related to developing, building a Debian package or run
 # Using the test suite when forking
 There is a Github action defined to auto-execute the "can-actually-be-used" test suite on a Debian based system.  It's not perfect, and doesn't test every thing possible - but, it's the best we have for now. It verifies the config tools are working and result in a working authentication.
 
-It uses three Github secrets as configuration values to provide host, user and password for executing. Your user should use a really good password, since we gonna allow it quite some passwordless sudo requests.
+It uses three Github secrets as configuration values to provide host, user and password for executing. Your user should use a really good password, since we gonna allow it quite some passwordless sudo requests. The runner is expected to be Debian based, since the scripts rely on apt stuff.
 
 The test suite can't be executed directly on Githubs runners because their kernel doesn't have `USB_GADGET` support. That's why you need to provide your own environment having that kernel option. 
 
