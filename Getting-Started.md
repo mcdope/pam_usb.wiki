@@ -1,6 +1,3 @@
-Getting Started
-===============
-
 **Note: If you installed by using the debian package and answered the configuration questions you already have a working setup. If you skipped the questions you will still already have the PAM module itself already setup. Continue with "Setting up Devices and Users" in that case.**
 
 Setting up pam_usb requires the following, [[once pam_usb is installed|Install]]:
