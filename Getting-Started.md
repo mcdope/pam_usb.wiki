@@ -107,7 +107,7 @@ You can find details in [the "Agent" section of Configuration](https://github.co
 Auto-unlock your GNOME keyring
 ------------------------------
 
-You should think twice if you want to enable this feature. To use it you need to put your keyring password in cleartext into your home directory. The tool will only work if that file has permissions only for the owner, however - anyone with root/sudo access will still be able to read it. Keep that in mind before using this feature.
+You should think twice if you want to enable this feature. To use it you need to put your keyring password in cleartext into your home directory. The tool will only work if that file has permissions only for the owner, however - anyone with root/sudo access will still be able to read it. Keep that in mind before using this feature. Even worse: if you have samba user shares enabled you would even share your password via SMB shares then.
 
 If you still want to use it, you will have to do four things:
 * create `.keyring_unlock_password` in your home directory
