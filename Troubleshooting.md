@@ -31,14 +31,14 @@ Enabling debug
 
 Enabling debug messages may help you find out what's wrong.
 
-To enable them, edit `/etc/pamusb.conf` and set the following option:
+To enable them, edit `/etc/security/pam_usb.conf` and set the following option:
 
 ```xml
 <defaults>
   <option name="debug">true</option>
 </defaults>
 ```
-You can enable debug messages only for a specific user, device or service.
+You can also enable debug messages only for a specific user, device or service.
 
 ```xml
 <services>
