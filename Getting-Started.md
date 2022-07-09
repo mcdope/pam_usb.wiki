@@ -55,6 +55,10 @@ This tool will simulate an authentication request (requires your device to be co
 Setting up the PAM module
 -------------------------
 
+Before you do this step you should read into how `pam.d` configuration works. If you make the wrong changes you could easily end up with a system where you can't login at all - requiring you to use recovery mode to revert your changes. 
+
+See https://manpages.ubuntu.com/manpages/impish/en/man7/PAM.7.html for a quick explanation of PAM and https://manpages.ubuntu.com/manpages/impish/man5/pam.d.5.html for a configuration file guide. If you aren't on a Debian based distro check your system man pages for them since there will be some differences most likely.  
+
 To add pam_usb into the system authentication process, we need to edit `/etc/pam.d/common-auth`
     
     NOTE: If you are using RedHat, Arch or Fedora this file can be known as `/etc/pam.d/system-auth`.  
@@ -70,6 +74,8 @@ Alter your /etc/pam.d/common-auth configuration to:
 
     auth    sufficient      pam_usb.so
     auth    required        pam_unix.so nullok_secure
+
+Remember what we've learned in the pam manpages (you've read them, riiiight?): pam rules are a stack, order of the rules is important and makes a difference in behavior. 
 
 The `sufficient` keyword means that if pam_usb allows the authentication, then no password will be asked.
 If the authentication fails, then the default password-based authentication will be used as fallback.
