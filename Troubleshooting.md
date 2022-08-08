@@ -53,7 +53,7 @@ Getting 'Access denied' on graphical terminals / when using agent
 
 Most times this is caused by pamusb not being able to determine your login/session tty. This shouldn't happen with current builds since we support multiple ways to determine it by now. 
 
-But if it does: please create an issue which should contain the output of `w` and `pamusb-check --debug <yourusername>`. Please also specify your distribution and desktop environment used.
+But if it does: please create an issue which should contain the output of `w` and `pamusb-check --debug <yourusername>`. Please also specify your distribution, login manager and desktop environment used.
 
 
 Getting 'Pad checking failed!' when trying to authenticate
