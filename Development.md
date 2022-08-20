@@ -7,7 +7,7 @@ It uses three Github secrets as configuration values to provide host, user and p
 
 The test suite can't be executed directly on Githubs runners because their kernel doesn't have `USB_GADGET` support. That's why you need to provide your own environment having that kernel option. 
 
-The secrets you need to provide, either at repository or organization level, are:
+The secrets you need to provide, either at personal or organization level (dont use repository, they are contained in forks!), are:
 * TEST_RUNNER_HOST
 * TEST_RUNNER_USER
 * TEST_RUNNER_PASS
@@ -25,6 +25,10 @@ Note that you need to replace `USERNAME` and `HOSTNAME` with the actual values o
     USERNAME HOSTNAME = (root) NOPASSWD: /usr/bin/umount
     USERNAME HOSTNAME = (root) NOPASSWD: /usr/sbin/mkfs.vfat
     USERNAME HOSTNAME = (root) NOPASSWD: /usr/bin/sed
+    USERNAME HOSTNAME = (root) NOPASSWD: /usr/bin/debconf-set-selections
+    USERNAME HOSTNAME = (root) NOPASSWD: /usr/sbin/pam-auth-update
+    USERNAME HOSTNAME = (root) NOPASSWD: /usr/bin/systemctl
+    USERNAME HOSTNAME = (root) NOPASSWD: /usr/bin/tail
 
 # Using the test suite locally
 To execute the test suite locally, you need to have a kernel having USB_GADGET and need to execute `setup-test-requirements.sh` once. That script will install the dummy-hcd module, create the fakestick image etc. After that you can execute the tests by running `run-tests.sh`. 
