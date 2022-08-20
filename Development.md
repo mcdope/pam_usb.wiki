@@ -34,3 +34,25 @@ Note that you need to replace `USERNAME` and `HOSTNAME` with the actual values o
 To execute the test suite locally, you need to have a kernel having USB_GADGET and need to execute `setup-test-requirements.sh` once. That script will install the dummy-hcd module, create the fakestick image etc. After that you can execute the tests by running `run-tests.sh`. 
 
 Note that you should do that with a dedicated user. Also tests are intended to be run in a clean enviroment, the Github action is cleaning stuff up for itself but if you run the tests locally you need to do so on your own. You can see the action yml to see the steps required. 
+
+# Preparing a new release
+This is mainly a checklist for myself
+
+## Prepare and create new release
+- [ ] Create issue & PR to prepare release
+- [ ] Check & Update Wiki
+- [ ] Check & Update Manpages
+- [ ] Update AUTHORS
+- [ ] Update CHANGELOG
+- [ ] Update Debian changelog
+- [ ] Update Fedora changelog
+- [ ] Update Arch PKGBUILD versions
+- [ ] Update version.h
+- [ ] Update version in pamusb-conf
+- [ ] Add tag "major.minor.patch" after merging prep PR
+
+## Update APT repository
+- [ ] `make build-debian`
+- [ ] `make deb-sign` (APT_SIGNING_KEY is defined in `~/.bashrc`)
+- [ ] Copy to local repo dir
+- [ ] Run `update-repo.sh`
