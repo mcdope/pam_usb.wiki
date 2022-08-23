@@ -9,9 +9,11 @@ For Fedora and Arch you will have to manually configure pamusb since there is no
 
 There is an APT repository with prebuilt deb packages available. You can find it at https://apt.mcdope.org/. 
 
-Arch users will need to compile from source for now since the AUR package is outdated. 
+Arch users can choose between two different AUR packages - pam_usb (for the latest release version) and pam_usb-git (for "built from master branch" version). 
 
 Fedora users need to build their own RPM. I won't provide a repository since I couldn't properly test it myself since I use only deb based distributions.
+
+Additionally there are automatic nightly builds available at https://github.com/mcdope/pam_usb/releases/tag/nightly
 
 ## Installing from source
 
