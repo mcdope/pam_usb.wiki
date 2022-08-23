@@ -28,7 +28,9 @@ Once you've connected your USB device to the computer, use pamusb-conf to add it
     [Y/n] y
     Done.
 
-Note that `MyDevice` can be any arbitrary name you'd like. Also, you can add as many devices as you want.
+Note that `MyDevice` can be any arbitrary name you'd like, but will be used as an XML attribute value so stay away from any special characters and stick to A-Z. 
+
+Also, you can add as many devices as you want. However, each user can currently only use a single device so additional devices can only be used for additional users.
 
 Next, configure users you want to be able to authenticate with pam_usb:
 
@@ -86,7 +88,7 @@ If the authentication fails, then the default password-based authentication will
 If you change it to `required`, it means that *both* the USB flash drive and the password will be required to grant
 access to the system.
 
-At this point, you should be able to authenticate with the relevant USB device plugged-in.
+At this point, you should be able to authenticate with the relevant removable device plugged-in.
 
     scox $ su
     * pam_usb v.SVN
