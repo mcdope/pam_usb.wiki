@@ -214,7 +214,7 @@ Example configuration
 
 **NOTE**: For detailed information, rely on repository wiki pages.
 
-* **1)** Insert an USB block device
+* **1)** Insert a removable block device
 * **2)** Add necessary user configuration into `/etc/security/pam_usb.conf` by running:
 
 ```
@@ -229,7 +229,7 @@ where `<username>` is a valid Unix user name.
 sudo pamusb-conf --add-device=<devicename>
 ```
 
-where `<devicename>` is a recognizable name for your device. This value is only used internally in the configuration file as device `id` value.
+where `<devicename>` is a recognizable name for your device. This value is used internally in the configuration file as device `id` value and in output shown to users. (Note: because of it being used as an XML attribute value, it shouldn't contain ampersands etc.)
 
 * **4)** Tweak `/etc/security/pam_usb.conf` manually as desired. Link devices and users, etc.
 
@@ -237,15 +237,12 @@ where `<devicename>` is a recognizable name for your device. This value is only 
 
 If you use one time pads, you need to do the following:
 
-* **5)** Manually mount USB block device partition. You need write access to the mounted partition.
+* **5)** Run `/usr/bin/pamusb-check --debug <username>`
 
-* **6)** Run `/usr/bin/pamusb-check --debug --service=pamusb-agent <username>`
-
-where `<username>` is associated with the USB block device.
+where `<username>` is associated with the removable block device.
 
 By default, this command creates directory `$HOME/.pamusb/` with a protected device-associated `.pad` file. If you format the device, you must
-delete `$HOME/.pamusb/<devicename>.pad` file. The created `.pad` file can't be used with a new partition UUIDs for the same or any USB block device.
+delete the `$HOME/.pamusb/<devicename>.pad` file (or run `pamusb-conf --reset-pads=username`). The created `.pad` file can't be used with a new partition UUIDs for the same or any removable block device.
 
-* **7)** Unmount the USB block device.
-* **8)** Add proper PAM configuration into `/etc/pam.d/common-auth` as described in [Getting Started](https://github.com/mcdope/pam_usb/wiki/Getting-Started#setting-up-the-pam-module). For testing purposes, it's highly recommended to start with `sufficient` PAM option before possibly moving to `required` or `requisite` option since you can bypass faulty `pam_usb` configurations.
-* **9)** Test the device/user configuration by running `sudo echo "pam_usb test"`. The USB block device must be attached (mount not required) and the user must have proper configuration in `/etc/security/pam_usb.conf` file.
+* **6)** Add proper PAM configuration into `/etc/pam.d/common-auth` as described in [Getting Started](https://github.com/mcdope/pam_usb/wiki/Getting-Started#setting-up-the-pam-module). For testing purposes, it's highly recommended to start with `sufficient` PAM option before possibly moving to `required` or `requisite` option since you can bypass faulty `pam_usb` configurations.
+* **9)** Test the device/user configuration by running `/usr/bin/pamusb-check <username>`. The removable block device must be attached (mount not required) and the user must have proper configuration in `/etc/security/pam_usb.conf` file.
