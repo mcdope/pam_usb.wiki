@@ -1,7 +1,4 @@
-Home
-====
-
-pam\_usb provides hardware authentication for Linux using ordinary USB Flash Drives.
+pam\_usb provides hardware authentication for Linux using ordinary removable media.
 
 It works with any application supporting PAM, such as _su_ and login managers (_GDM_, _KDM_).
 
