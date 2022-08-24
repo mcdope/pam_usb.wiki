@@ -1,11 +1,9 @@
-Here you find some infos related to developing, building a Debian package or running the test suite etc.
-
 # Using the test suite when forking
-There is a Github action defined to auto-execute the "can-actually-be-used" test suite on a Debian based system.  It's not perfect, and doesn't test every thing possible - but, it's the best we have for now. It verifies the config tools are working and result in a working authentication.
+There is a Github action defined to auto-execute the "can-actually-be-used" test suite on a Debian based system.  It's not perfect, and doesn't test every thing possible - but, it's the best we have for now. It verifies the config tools are working and result in a working authentication as well as agent events are triggered.
 
 It uses three Github secrets as configuration values to provide host, user and password for executing. Your user should use a really good password, since we gonna allow it quite some passwordless sudo requests. The runner is expected to be Debian based, since the scripts rely on apt stuff.
 
-The test suite can't be executed directly on Githubs runners because their kernel doesn't have `USB_GADGET` support. That's why you need to provide your own environment having that kernel option. 
+The test suite can't be executed directly on Githubs runners because their kernel doesn't have `USB_GADGET` support which is required for dummy-hcd/faking removable media. That's why you need to provide your own environment having that kernel option. 
 
 The secrets you need to provide, either at personal or organization level (dont use repository, they are contained in forks!), are:
 * TEST_RUNNER_HOST
@@ -33,7 +31,7 @@ Note that you need to replace `USERNAME` and `HOSTNAME` with the actual values o
 # Using the test suite locally
 To execute the test suite locally, you need to have a kernel having USB_GADGET and need to execute `setup-test-requirements.sh` once. That script will install the dummy-hcd module, create the fakestick image etc. After that you can execute the tests by running `run-tests.sh`. 
 
-Note that you should do that with a dedicated user. Also tests are intended to be run in a clean enviroment, the Github action is cleaning stuff up for itself but if you run the tests locally you need to do so on your own. You can see the action yml to see the steps required. 
+Note that you should do that with a dedicated user. Also tests are intended to be run in a clean environment, the Github action is cleaning stuff up for itself but if you run the tests locally you need to do so on your own. You can see the action yml to see the steps required. 
 
 # Preparing a new release
 This is mainly a checklist for myself
