@@ -29,7 +29,7 @@ Note that you need to replace `USERNAME` and `HOSTNAME` with the actual values o
     USERNAME HOSTNAME = (root) NOPASSWD: /usr/bin/tail
 
 # Using the test suite locally
-To execute the test suite locally, you need to have a kernel having USB_GADGET and need to execute `setup-test-requirements.sh` once. That script will install the dummy-hcd module, create the fakestick image etc. After that you can execute the tests by running `run-tests.sh`. 
+To execute the test suite locally, you need to have a kernel having USB_GADGET and need to execute `setup-test-requirements.sh` once. That script will install the dummy-hcd module, create the fakestick image etc. After that you can execute the tests by running `run-tests.sh`. See the scripts, or [the action workflow](https://github.com/mcdope/pam_usb/blob/master/.github/workflows/build-and-test-on-own-server.yml), for details.
 
 Note that you should do that with a dedicated user. Also tests are intended to be run in a clean environment, the Github action is cleaning stuff up for itself but if you run the tests locally you need to do so on your own. You can see the action yml to see the steps required. 
 
