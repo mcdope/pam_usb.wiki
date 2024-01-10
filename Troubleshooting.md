@@ -85,3 +85,11 @@ Some login managers auto-select the first user they have in their list. This sta
 Even if you now plug the device, from pam_usb POV the request is failed/finished and it wont care anymore. You will have to press [ESC] to abort the current authentication request and click/select the user again (if not auto-selected).
 
 It's planned to implement a workaround for this in #221, but no ETA for that.
+
+
+My media isn't accepted after I unplugged it before
+--------------
+
+Is that media NTFS formatted? NTFS really doesn't like unplugging while being mounted. It becomes flagged as "dirty" and you will have to run `chkdsk /R /F /V` on it.
+
+It isn't NTFS? That's a bug most likely, please report it as issue.
