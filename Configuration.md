@@ -8,6 +8,8 @@ The configuration file is formatted in XML and subdivided in 4 sections:
 * Users declaration and settings
 * Services declaration and settings
 
+Note that for changes to the agent / events config you need to restart the agent service for them to take effect. Other changes are picked up on next pam_usb usage.
+
 The syntax is the following:
 
 ```xml
