@@ -95,3 +95,12 @@ My media isn't accepted after I unplugged it before
 Is that media NTFS formatted? NTFS really doesn't like unplugging while being mounted. It becomes flagged as "dirty" and you will have to run `chkdsk /R /F /V` on it.
 
 It isn't NTFS? That's a bug most likely, please report it as issue.
+
+SELinux and pam_usb
+--------------
+
+If you have SELinux enabled you will likely get errors with pam_usb. "Likely", because obviously I can't test every distro. But atleast on Fedora 40 you need to allow some things that are by default denied. 
+
+There is now an experimental profile you can install to allow pam_usb to work like intented but so far it's only tested on Fedora 40. 
+
+See the discussion at https://github.com/mcdope/pam_usb/discussions/238.
