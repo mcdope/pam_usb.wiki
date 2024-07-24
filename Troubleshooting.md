@@ -99,8 +99,8 @@ It isn't NTFS? That's a bug most likely, please report it as issue.
 SELinux and pam_usb
 --------------
 
-If you have SELinux enabled you will likely get errors with pam_usb. "Likely", because obviously I can't test every distro. But atleast on Fedora 40 you need to allow some things that are by default denied. 
+If you have SELinux enabled you will likely get errors with pam_usb. "Likely", because obviously I can't test every distro. But at least on Fedora 40 you need to allow some things that are by default denied. 
 
-There is now an experimental profile you can install to allow pam_usb to work like intented but so far it's only tested on Fedora 40. 
+There is now an experimental profile you can install to allow pam_usb to work like intended but so far it's only tested on Fedora 40. 
 
-See the discussion at https://github.com/mcdope/pam_usb/discussions/238.
+See the discussion at https://github.com/mcdope/pam_usb/discussions/238. There is also the start of a documention on "howto create your own profile" at https://github.com/mcdope/pam_usb/discussions/241.
