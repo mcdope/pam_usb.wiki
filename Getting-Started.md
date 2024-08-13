@@ -99,6 +99,8 @@ At this point, you should be able to authenticate with the relevant removable de
     * Regenerating new pads...
     * Access granted.
 
+If you want to use pamusb with `run0` from systemd, you will have to add it to the file `systemd-run0` in your PAM configuration. At least according to its manpage, I haven't tested it.
+
 Agent
 -----
 
