@@ -14,6 +14,8 @@ Additionally the environment used to run the testsuite should have a nopasswd su
 
 Note that you need to replace `USERNAME` and `HOSTNAME` with the actual values of your environment
 
+    Defaults  env_keep += "DEBIAN_FRONTEND"
+
     USERNAME HOSTNAME = (root) NOPASSWD: /usr/bin/apt
     USERNAME HOSTNAME = (root) NOPASSWD: /usr/bin/pamusb-conf
     USERNAME HOSTNAME = (root) NOPASSWD: /usr/bin/pamusb-check
