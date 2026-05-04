@@ -114,7 +114,7 @@ There is now a profile available for Fedora 40 that you can install to allow pam
 
 In case it doesn't work for you, see the discussion at https://github.com/mcdope/pam_usb/discussions/241 to find out how to create your own profile.
 
-PolicyKit and pam_usb
+PolicyKit 127 and pam_usb
 --------------
 
 PolicyKit starting from 127 and pam_usb are incompatible in the default configuration. This is caused by the [introduction of a socket based polkit-agent-helper](https://github.com/polkit-org/polkit/commit/c007940054392b67b84b6044dda8a215040d8eb5). You will have to a) disable the socket service b) re-enable suid and c) redo that on every polkit upgrade until they fix their agent (not only pam_usb is influenced by this). 
