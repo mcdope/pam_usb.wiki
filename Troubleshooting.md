@@ -143,3 +143,6 @@ sudo chmod u+s /usr/lib/polkit-1/polkit-agent-helper-1
 
 #### A Quick Warning on Package Updates
 Because you are modifying the permissions of a package-managed file manually, a future update to the `polkit` package might overwrite your changes and strip the SUID bit again. Many distributions are currently working on patches or have temporarily downgraded polkit to `126` in their repositories, so keeping your system up-to-date should eventually resolve the underlying bug natively.
+
+#### Alternative way, without messing with polkit
+Create a copy of your common-auth pam config (or whatever file it is on your distribution) and name it polkit-1. Remove pam_usb from it. 
