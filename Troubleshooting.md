@@ -234,7 +234,7 @@ grep ' 1742 ' /proc/net/tcp6
 
 If you see `01` in the state column, TeamViewer has an active relay connection.
 
-###### Diagnosing a deny
+#### Diagnosing a deny
 
 Enable debug logging in `pam_usb.conf`:
 
