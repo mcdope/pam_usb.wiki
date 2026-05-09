@@ -25,7 +25,7 @@ depending on the operating system you're using.
     pamusb-agent[25429]: Authentication succeeded. Unlocking user "scox"...
     pamusb-agent[25429]: Unlocked.
 
-For ´pamusb-check` you can also use the `--debug` argument, but that is only temporary and wont help you with i.e login manager issues.
+For `pamusb-check` you can also use the `--debug` argument, but that is only temporary and wont help you with i.e login manager issues.
 
 Enabling debug
 --------------
