@@ -1,7 +1,7 @@
 # Using the test suite when forking
-There is a Github action defined to auto-execute the "can-actually-be-used" test suite on a Debian based system.  It's not perfect, and doesn't test every thing possible - but, it's the best we have for now. It verifies the config tools are working and result in a working authentication as well as agent events are triggered.
+There is a Github action defined to auto-execute the "can-actually-be-used" test suite on a Debian based system.  It's not perfect, and doesn't test every thing possible - but, it's the best we have for now. It verifies the config tools are working and result in a working authentication as well as agent events are triggered. It's intended to be run on a VM you could throw away, not on your work system.
 
-It uses three Github secrets as configuration values to provide host, user and password for executing. Your user should use a really good password, since we gonna allow it quite some passwordless sudo requests. The runner is expected to be Debian based, since the scripts rely on apt stuff.
+It uses four Github secrets as configuration values to provide host, port, user and password for executing. Your user should use a really good password, since we gonna allow it quite some passwordless sudo requests. The runner is expected to be Debian based, since the scripts rely on apt stuff. 
 
 The test suite can't be executed directly on Githubs runners because their kernel doesn't have `USB_GADGET` support which is required for dummy-hcd/faking removable media. That's why you need to provide your own environment having that kernel option. 
 
@@ -34,7 +34,7 @@ Note that you need to replace `USERNAME` and `HOSTNAME` with the actual values o
     USERNAME HOSTNAME = (root) NOPASSWD: /usr/bin/tail
 
 # Using the test suite locally
-To execute the test suite locally, you need to have a kernel having USB_GADGET and need to execute `setup-test-requirements.sh` once. That script will install the dummy-hcd module, create the fakestick image etc. After that you can execute the tests by running `run-tests.sh`. See the scripts, or [the action workflow](https://github.com/mcdope/pam_usb/blob/master/.github/workflows/build-and-test-on-own-server.yml), for details.
+To execute the test suite locally, you need to have a kernel having USB_GADGET and need to execute `setup-test-requirements.sh`. That script will install the dummy-hcd module, create the fakestick image etc. After that you can execute the tests by running `run-tests.sh`. See the scripts, or [the action workflow](https://github.com/mcdope/pam_usb/blob/master/.github/workflows/build-and-test-on-own-server.yml), for details.
 
 Note that you should do that with a dedicated user. Also tests are intended to be run in a clean environment, the Github action is cleaning stuff up for itself but if you run the tests locally you need to do so on your own. You can see the action yml to see the steps required. 
 
