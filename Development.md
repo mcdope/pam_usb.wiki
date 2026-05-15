@@ -6,9 +6,12 @@ It uses three Github secrets as configuration values to provide host, user and p
 The test suite can't be executed directly on Githubs runners because their kernel doesn't have `USB_GADGET` support which is required for dummy-hcd/faking removable media. That's why you need to provide your own environment having that kernel option. 
 
 The secrets you need to provide, either at personal or organization level (dont use repository, they are contained in forks!), are:
-* TEST_RUNNER_HOST
-* TEST_RUNNER_USER
-* TEST_RUNNER_PASS
+* TEST_RUNNER_HOST_NEW
+* TEST_RUNNER_PORT_NEW
+* TEST_RUNNER_USER_NEW
+* TEST_RUNNER_PASS_NEW
+
+(Note that these may change with future commits in case my VM breaks again xD)
 
 Additionally the environment used to run the testsuite should have a nopasswd sudoers config to allow the user used to execute the tests can do the required actions. I'm using this config, saved as `/etc/sudoers.d/somefilename`:
 
