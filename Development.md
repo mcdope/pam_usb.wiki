@@ -52,6 +52,7 @@ This is mainly a checklist for myself
 - [ ] Update Arch PKGBUILD versions
 - [ ] Update version.h
 - [ ] Update version in pamusb-conf
+- [ ] Update SECURITY.md version numbers
 - [ ] Add tag "major.minor.patch" after merging prep PR
 
 ## Update APT repository
