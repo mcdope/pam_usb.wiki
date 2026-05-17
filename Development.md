@@ -9,7 +9,7 @@ The secrets you need to provide, either at personal or organization level (dont 
 * TEST_RUNNER_HOST_NEW
 * TEST_RUNNER_PORT_NEW
 * TEST_RUNNER_USER_NEW
-* TEST_RUNNER_PASS_NEW
+* TEST_RUNNER_PASS_2025
 
 (Note that these may change with future commits in case my VM breaks again xD)
 
