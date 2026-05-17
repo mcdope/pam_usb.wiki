@@ -17,21 +17,28 @@ Additionally the environment used to run the testsuite should have a nopasswd su
 
 Note that you need to replace `USERNAME` and `HOSTNAME` with the actual values of your environment
 
-    Defaults  env_keep += "DEBIAN_FRONTEND"
+```
+Defaults  env_keep += "DEBIAN_FRONTEND"
 
-    USERNAME HOSTNAME = (root) NOPASSWD: /usr/bin/apt
-    USERNAME HOSTNAME = (root) NOPASSWD: /usr/bin/pamusb-conf
-    USERNAME HOSTNAME = (root) NOPASSWD: /usr/bin/pamusb-check
-    USERNAME HOSTNAME = (root) NOPASSWD: /usr/sbin/modprobe
-    USERNAME HOSTNAME = (root) NOPASSWD: /usr/sbin/sfdisk
-    USERNAME HOSTNAME = (root) NOPASSWD: /usr/bin/mount
-    USERNAME HOSTNAME = (root) NOPASSWD: /usr/bin/umount
-    USERNAME HOSTNAME = (root) NOPASSWD: /usr/sbin/mkfs.vfat
-    USERNAME HOSTNAME = (root) NOPASSWD: /usr/bin/sed
-    USERNAME HOSTNAME = (root) NOPASSWD: /usr/bin/debconf-set-selections
-    USERNAME HOSTNAME = (root) NOPASSWD: /usr/sbin/pam-auth-update
-    USERNAME HOSTNAME = (root) NOPASSWD: /usr/bin/systemctl
-    USERNAME HOSTNAME = (root) NOPASSWD: /usr/bin/tail
+$username $hostname = (root) NOPASSWD: /usr/bin/apt
+$username $hostname = (root) NOPASSWD: /usr/bin/pamusb-conf
+$username $hostname = (root) NOPASSWD: /usr/bin/pamusb-check
+$username $hostname = (root) NOPASSWD: /usr/sbin/modprobe
+$username $hostname = (root) NOPASSWD: /usr/sbin/sfdisk
+$username $hostname = (root) NOPASSWD: /usr/bin/mount
+$username $hostname = (root) NOPASSWD: /usr/bin/umount
+$username $hostname = (root) NOPASSWD: /usr/sbin/mkfs.vfat
+$username $hostname = (root) NOPASSWD: /usr/bin/sed
+$username $hostname = (root) NOPASSWD: /usr/bin/debconf-set-selections
+$username $hostname = (root) NOPASSWD: /usr/sbin/pam-auth-update
+$username $hostname = (root) NOPASSWD: /usr/bin/systemctl
+$username $hostname = (root) NOPASSWD: /usr/bin/tail
+$username $hostname = (root) NOPASSWD: /usr/bin/rm
+```
+
+`$username` and `$hostname` are placeholders, adjust them to the VM/System you use for testing.
+
+
 
 # Using the test suite locally
 To execute the test suite locally, you need to have a kernel having USB_GADGET and need to execute `setup-test-requirements.sh`. That script will install the dummy-hcd module, create the fakestick image etc. After that you can execute the tests by running `run-tests.sh`. See the scripts, or [the action workflow](https://github.com/mcdope/pam_usb/blob/master/.github/workflows/build-and-test-on-own-server.yml), for details.
