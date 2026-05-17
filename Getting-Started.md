@@ -134,13 +134,70 @@ the GNOME autostart entry. To undo, run:
 Auto-unlock your GPG keys
 ------------------------------
 
-You should think twice if you want to enable this feature. To use it you need to put your password in cleartext into your home directory. You will also have to install `python3-dotenv` additionally for this to work.
+`pam_usb` ships a custom pinentry program — **`pamusb-pinentry`** — that supplies your GPG passphrase automatically when your USB token is present and verified.
 
-If you still want to use it, you will have to do four things:
-* create `.pinentry.env` in `~/.pamusb/`
-* put `PINENTRY_PASSWORD=yourGpgKeyPassword` in there
-* also put `PINENTRY_FALLBACK_APP=/path/to/fallback/pinentry` there (eg `/usr/bin/pinentry-gnome3` or whatever you're using right now)
-* configure GPG to use this application by setting it in `~/.gnupg/gpg-agent.conf`. To do so add `pinentry-program /path/to/pamusb-pinentry` (default: `/usr/bin/pamusb-pinentry`)
+### How it works
+
+When GPG needs a passphrase it calls whatever binary is registered as `pinentry`. `pamusb-pinentry` intercepts that call, runs `pamusb-check` for the current user, and — if the token is present and valid — returns the passphrase stored in `~/.pamusb/.pinentry.env`. If the token is absent or the check fails it falls back to a regular pinentry program of your choice (e.g. `pinentry-gnome3`).
+
+### Requirements
+
+* `python-dotenv` must be installed (`pip install python-dotenv` or your distro's package, e.g. `python3-dotenv`).
+* `update-alternatives` must be available (standard on Debian/Ubuntu/Fedora; on Arch you may need to perform the registration manually — see below).
+
+### Setup
+
+Run the installer **as root** (so it can register the `update-alternatives` entry system-wide, but the env file is written to the calling user's home via `$SUDO_USER`):
+
+    sudo pamusb-pinentry --install
+
+This does two things:
+
+1. Creates `~/.pamusb/.pinentry.env` (mode `0600`) with a template you must edit.
+2. Registers `pamusb-pinentry` as a `pinentry` alternative with priority 100 and activates it.
+
+Now edit the env file and set your actual GPG passphrase:
+
+    $EDITOR ~/.pamusb/.pinentry.env
+
+The file looks like this:
+
+    # pamusb-pinentry configuration
+    # Your GPG passphrase for auto-unlock
+    PINENTRY_PASSWORD=changeme
+
+    # Fallback pinentry application (must be an absolute path)
+    # PINENTRY_FALLBACK_APP=/usr/bin/pinentry-gnome3
+
+Replace `changeme` with your real passphrase and, if you want a fallback when the token is not present, uncomment and set `PINENTRY_FALLBACK_APP` to the full path of another pinentry binary.
+
+> **Security note:** `~/.pamusb/.pinentry.env` is created with mode `0600` and must remain readable only by you. Do not place it in a world-readable directory or check it into version control. Anyone with root/sudo access will still be able to read it — keep that in mind before using this feature.
+
+### Removal
+
+To undo the installation (removes the env file and de-registers the alternative):
+
+    sudo pamusb-pinentry --uninstall
+
+### Manual registration (systems without `update-alternatives`)
+
+If `update-alternatives` is not available (e.g. vanilla Arch Linux), `--install` will still create the env file but skip alternative registration. You can register the alternative manually or simply symlink:
+
+    # Option A – symlink (destructive, replaces the existing pinentry)
+    sudo ln -sf /usr/bin/pamusb-pinentry /usr/bin/pinentry
+
+    # Option B – keep the original and switch back manually later
+    sudo mv /usr/bin/pinentry /usr/bin/pinentry.bak
+    sudo ln -sf /usr/bin/pamusb-pinentry /usr/bin/pinentry
+
+### Troubleshooting
+
+| Symptom | Likely cause |
+|---|---|
+| GPG still asks for passphrase interactively | `pamusb-pinentry` is not the active pinentry — run `update-alternatives --display pinentry` to check |
+| `PINENTRY_FALLBACK_APP is not set…` error | Token check failed and no fallback is configured; set `PINENTRY_FALLBACK_APP` in the env file |
+| Wrong passphrase returned | `PINENTRY_PASSWORD` in the env file does not match your GPG key's passphrase |
+| `No module named 'dotenv'` | Install `python-dotenv` for your system Python 3 |
 
 Fine Tuning
 -----------
