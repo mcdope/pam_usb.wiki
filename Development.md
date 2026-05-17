@@ -15,8 +15,6 @@ The secrets you need to provide, either at personal or organization level (dont 
 
 Additionally the environment used to run the testsuite should have a nopasswd sudoers config to allow the user used to execute the tests can do the required actions. I'm using this config, saved as `/etc/sudoers.d/somefilename`:
 
-Note that you need to replace `USERNAME` and `HOSTNAME` with the actual values of your environment
-
 ```
 Defaults  env_keep += "DEBIAN_FRONTEND"
 
