@@ -4,7 +4,7 @@
 
 Make sure you are aware of how it works and what you combine it with (see other warnings).
 
-Also I want to point it that this isn't audited. I've tried to raise funds for it but there was literally no interest in it seemingly...
+Also I want to point it that this is barely audited. I've tried to raise funds for it but there was literally no interest in it seemingly...
 
 # Warning about XDMCP
 
