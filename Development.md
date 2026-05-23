@@ -115,8 +115,8 @@ This is mainly a checklist for myself
 
 ## Prepare and create new release
 - [ ] Create issue & PR to prepare release
-- [ ] Check & Update Wiki
-- [ ] Check & Update Manpages
+- [ ] Check if Wiki needs update, if yes: do so. When done run `make update-other-docs`
+- [ ] Check & Update Manpages, no need to gz them - release process does that
 - [ ] Update AUTHORS
 - [ ] Update CHANGELOG
 - [ ] Update Debian changelog
@@ -130,5 +130,5 @@ This is mainly a checklist for myself
 ## Update APT repository
 - [ ] `make build-debian`
 - [ ] `make deb-sign` (APT_SIGNING_KEY is defined in `~/.bashrc`)
-- [ ] Copy to local repo dir
-- [ ] Run `update-repo.sh`
+- [ ] Copy the release files to local repo dir
+- [ ] Run `update-repo.sh` after switching to repo dir
