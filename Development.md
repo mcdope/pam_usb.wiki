@@ -25,16 +25,24 @@ $username $hostname = (root) NOPASSWD: /usr/sbin/modprobe
 $username $hostname = (root) NOPASSWD: /usr/sbin/sfdisk
 $username $hostname = (root) NOPASSWD: /usr/bin/mount
 $username $hostname = (root) NOPASSWD: /usr/bin/umount
-$username $hostname = (root) NOPASSWD: /usr/sbin/mkfs.vfat
+$username $hostname = (root) NOPASSWD: /usr/bin/chmod
 $username $hostname = (root) NOPASSWD: /usr/bin/sed
 $username $hostname = (root) NOPASSWD: /usr/bin/debconf-set-selections
 $username $hostname = (root) NOPASSWD: /usr/sbin/pam-auth-update
 $username $hostname = (root) NOPASSWD: /usr/bin/systemctl
 $username $hostname = (root) NOPASSWD: /usr/bin/tail
 $username $hostname = (root) NOPASSWD: /usr/bin/rm
+$username $hostname = (root) NOPASSWD: /usr/sbin/mkfs.vfat
+$username $hostname = (root) NOPASSWD: /usr/sbin/mkfs.fat
+$username $hostname = (root) NOPASSWD: /usr/sbin/mkfs.ext4
+$username $hostname = (root) NOPASSWD: /usr/sbin/mke2fs
+$username $hostname = (root) NOPASSWD: /usr/sbin/mkfs.exfat
+$username $hostname = (root) NOPASSWD: /usr/bin/udevadm
 ```
 
 `$username` and `$hostname` are placeholders, adjust them to the VM/System you use for testing.
+
+> **Note on `udevadm` path:** On Ubuntu 22.04+, `udevadm` lives at `/usr/bin/udevadm`, not `/usr/sbin/udevadm`. Using the wrong path means the NOPASSWD rule silently fails to match and sudo falls through to PAM authentication. Verify with `which udevadm` on your runner.
 
 
 
@@ -84,7 +92,9 @@ The integration tests exercise the full tool chain against a real (emulated) USB
   ```
 * `dkms` and kernel headers (to build the `dummy-hcd` module if not already in your kernel)
 * `git` (for cloning the dummy-hcd source)
-* `dosfstools` (`mkfs.vfat`)
+* `dosfstools` (`mkfs.vfat`, `mkfs.fat`)
+* `e2fsprogs` (`mkfs.ext4`)
+* `exfatprogs` (`mkfs.exfat`) — optional; the exFAT iteration is skipped automatically if the exfat kernel module is unavailable
 * `systemd` (pamusb-agent is managed as a service during tests)
 * The sudoers configuration from the [Using the test suite when forking](#using-the-test-suite-when-forking) section above, with `$username` and `$hostname` set to your test user and machine
 
