@@ -13,6 +13,12 @@ The secrets you need to provide, either at personal or organization level (dont 
 
 (Note that these may change with future commits in case my VM breaks again xD)
 
+**CI pipeline notes:**
+
+A `Gate` job runs first on GitHub's free runner (`make` + `make test`). The expensive packaging and cross-arch functional test jobs only start if the Gate passes — so a broken build never consumes custom runner resources.
+
+The packaging workflow also runs **QEMU cross-arch functional tests** for arm64, armhf, ppc64el, and riscv64. These require pre-provisioned golden images on your CI runner (see [Cross-architecture QEMU functional tests](#cross-architecture-qemu-functional-tests) below). If the images are missing, those jobs fail fast (< 30 s) rather than wasting time on a build.
+
 Additionally the environment used to run the testsuite should have a nopasswd sudoers config to allow the user used to execute the tests can do the required actions. I'm using this config, saved as `/etc/sudoers.d/somefilename`:
 
 ```
@@ -48,12 +54,13 @@ $username $hostname = (root) NOPASSWD: /usr/bin/udevadm
 
 # Using the test suite locally
 
-The test suite has two independent tiers with very different requirements:
+The test suite has three independent tiers with very different requirements:
 
-| Tier | Command | Root required | USB emulation required | Typical duration |
+| Tier | Command | Root required | USB emulation | Typical duration |
 |------|---------|:---:|:---:|---|
 | Unit tests (C + Python) | `make test` | No | No | ~1 s |
-| Integration tests | `tests/can-actually-be-used/run-tests.sh` | Yes | Yes | ~2–3 min |
+| Integration tests (native x86) | `tests/can-actually-be-used/run-tests.sh` | Yes | Yes (dummy-hcd) | ~2–3 min |
+| Functional tests (QEMU cross-arch) | `run-tests-in-qemu.sh <arch> <deb>` | No | No (QEMU emulated) | ~10–20 min per arch |
 
 Always run unit tests first — they catch most regressions without any special setup.
 
@@ -120,12 +127,83 @@ Each test prints `PASSED!` on success. The suite is stateful — tests run in a 
 
 Tests are intended to run in a clean environment. The GitHub Actions workflow handles cleanup automatically; when running locally you must do it yourself. Refer to the [action workflow](https://github.com/mcdope/pam_usb/blob/master/.github/workflows/build-and-test-on-own-server.yml) for the exact cleanup steps, or simply revert to a clean VM snapshot before each run.
 
+# Cross-architecture QEMU functional tests
+
+> **Availability:** Cross-architecture builds and QEMU functional tests are available from **v0.9.3** onwards.
+
+The QEMU functional tests boot a full Ubuntu 22.04 Jammy cloud image under QEMU system emulation, install the built `.deb`, and run the complete `run-tests.sh` suite (vfat / ext4 / exfat iterations) inside the VM. They cover arm64, armhf, ppc64el, and riscv64.
+
+In CI these run as `FunctionalTest-{arch}` jobs inside the packaging workflow, gated on the corresponding `Debian-{arch}` job passing and reusing its already-built `.deb` artifact.
+
+## One-time setup on the CI runner
+
+Install the required QEMU packages:
+
+```bash
+sudo apt install \
+  qemu-system-arm qemu-efi-aarch64 \
+  qemu-efi-arm u-boot-qemu \
+  qemu-system-ppc qemu-utils \
+  qemu-system-misc qemu-efi-riscv64 \
+  cloud-image-utils
+```
+
+## Golden image strategy
+
+Tests boot from a **pre-provisioned golden image** rather than a live cloud-init run. This eliminates 10+ minutes of per-run package installation and kernel module compilation.
+
+Key facts:
+- Images live in `~/.cache/pam_usb-qemu/` on the runner as `jammy-{arch}-provisioned-v{N}.qcow2`
+- `PROVISION_VERSION` in `tests/can-actually-be-used/run-tests-in-qemu.sh` identifies which version is expected
+- Images are **never auto-provisioned in CI** — they must be built manually and committed before pushing
+- If the versioned image is absent, the CI job fails within 30 seconds (before any Docker build)
+
+## Building golden images
+
+```bash
+make provision-qemu-images
+```
+
+Runs arm64 → armhf → ppc64el → riscv64 **sequentially** (parallel provisioning causes QEMU OOM on the runner). Already-current images are skipped instantly (< 1 s each). A full first-time provision takes ~60–90 min per arch; subsequent test-run boots take < 2 min via a throw-away CoW overlay.
+
+## Fixing a corrupted image
+
+If QEMU is killed mid-provision it may leave a partial `.qcow2` that the early-exit check treats as valid:
+
+```bash
+make clean-qemu-images     # removes *.qcow2 + key files; keeps base .img downloads
+make provision-qemu-images # reprovisioned from scratch
+```
+
+## Bumping PROVISION_VERSION
+
+Bump `PROVISION_VERSION` in `run-tests-in-qemu.sh` whenever the provisioned environment changes (packages, kernel modules, SSH key, etc.). After bumping:
+
+1. Run `make provision-qemu-images` on the CI runner
+2. Verify `tests/can-actually-be-used/run-tests-in-qemu.sh arm64 ...` passes locally or on the runner
+3. Push
+
+## Running a single arch test manually
+
+```bash
+# Build the .deb for the target arch
+make build-debian-arm64    # or armhf, ppc64el, riscv64
+
+# Boot QEMU VM and run full test suite inside it
+tests/can-actually-be-used/run-tests-in-qemu.sh arm64 .build/libpam-usb_*_arm64.deb
+```
+
+If the required QEMU binary is not installed the script exits immediately with a clear error and the exact `apt install` command for that arch.
+
+---
+
 # Preparing a new release
 This is mainly a checklist for myself
 
 ## Prepare and create new release
 - [ ] Create issue & PR to prepare release
 - [ ] Check if Wiki needs update, if yes: do so. When done run `make update-other-docs`
+- [ ] If the provisioned QEMU environment changed (packages, kernel modules): bump `PROVISION_VERSION` in `tests/can-actually-be-used/run-tests-in-qemu.sh`, then run `make provision-qemu-images` on the CI runner before merging
 - [ ] Check & Update Manpages, no need to gz them - release process does that
 - [ ] Update AUTHORS
 - [ ] Update CHANGELOG
