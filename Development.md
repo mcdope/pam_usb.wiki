@@ -144,7 +144,7 @@ sudo apt install \
   qemu-system-arm qemu-efi-aarch64 \
   qemu-efi-arm u-boot-qemu \
   qemu-system-ppc qemu-utils \
-  qemu-system-misc qemu-efi-riscv64 \
+  qemu-system-misc \
   cloud-image-utils
 ```
 
