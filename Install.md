@@ -7,7 +7,7 @@ For Fedora and Arch you will have to manually configure pamusb since there is no
 
 ## Installing from repository
 
-There is an APT repository with prebuilt deb packages available. You can find it at https://apt.mcdope.org/.
+There is an APT repository with prebuilt **amd64** deb packages available. You can find it at https://apt.mcdope.org/. Cross-architecture packages are not provided via the repository; use the nightly builds instead.
 
 Arch users can choose between two different AUR packages — [`pam_usb`](https://aur.archlinux.org/packages/pam_usb) (latest release) and [`pam_usb-git`](https://aur.archlinux.org/packages/pam_usb-git) (built from the master branch). Both are also available in the [Chaotic-AUR](https://aur.chaotic.cx/) binary repository, so if you have Chaotic-AUR configured you can install without building from source:
 
@@ -17,7 +17,9 @@ pacman -S pam_usb
 
 Fedora users need to build their own RPM. I won't provide a repository since I couldn't properly test it myself because I use only deb based distributions.
 
-Additionally there are automatic nightly builds available at https://github.com/mcdope/pam_usb/releases/tag/nightly.
+### Nightly builds
+
+Automatic nightly builds are available at https://github.com/mcdope/pam_usb/releases/tag/nightly.
 
 From **v0.9.3** onwards, builds are provided for multiple architectures:
 
