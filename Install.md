@@ -9,7 +9,7 @@ For Fedora and Arch you will have to manually configure pamusb since there is no
 
 There is an APT repository with prebuilt deb packages available. You can find it at https://apt.mcdope.org/.
 
-Arch users can choose between two different AUR packages — `pam_usb` (latest release) and `pam_usb-git` (built from the master branch). Both are also available in the [Chaotic-AUR](https://aur.chaotic.cx/) binary repository, so if you have Chaotic-AUR configured you can install without building from source:
+Arch users can choose between two different AUR packages — [`pam_usb`](https://aur.archlinux.org/packages/pam_usb) (latest release) and [`pam_usb-git`](https://aur.archlinux.org/packages/pam_usb-git) (built from the master branch). Both are also available in the [Chaotic-AUR](https://aur.chaotic.cx/) binary repository, so if you have Chaotic-AUR configured you can install without building from source:
 
 ```
 pacman -S pam_usb
