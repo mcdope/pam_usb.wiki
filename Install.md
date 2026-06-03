@@ -23,11 +23,11 @@ Automatic nightly builds are available at https://github.com/mcdope/pam_usb/rele
 
 From **v0.9.3** onwards, builds are provided for multiple architectures:
 
-| Package | amd64 | arm64 | armhf | ppc64el | riscv64 | i386 | m68k |
-|---------|:-----:|:-----:|:-----:|:-------:|:-------:|:----:|:----:|
-| `.deb` (Debian/Ubuntu) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| `.rpm` (Fedora) | ✓ | ✓ | — | ✓ | — | — | — |
-| `.zst` (Arch) | ✓ | ✓ | — | — | — | — | — |
+| Package | amd64 | arm64 | armhf | riscv64 | i386 | m68k |
+|---------|:-----:|:-----:|:-----:|:-------:|:----:|:----:|
+| `.deb` (Debian/Ubuntu) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `.rpm` (Fedora) | ✓ | ✓ | — | — | — | — |
+| `.zst` (Arch) | ✓ | ✓ | — | — | — | — |
 
 ### Installing a downloaded package
 
@@ -134,12 +134,10 @@ Docker + QEMU user-mode emulation is used to build packages for non-native archi
 |--------|--------|-------------|
 | `make build-debian-arm64` | `.deb` | arm64 |
 | `make build-debian-armhf` | `.deb` | armhf |
-| `make build-debian-ppc64el` | `.deb` | ppc64el |
 | `make build-debian-riscv64` | `.deb` | riscv64 |
 | `make build-debian-i386` | `.deb` | i386 |
 | `make build-debian-m68k` | `.deb` | m68k (cross-compiled via Debian ports) |
 | `make build-fedora-arm64` | `.rpm` | arm64 |
-| `make build-fedora-ppc64el` | `.rpm` | ppc64el |
 | `make build-arch-arm64` | `.zst` | arm64 |
 
 `make build-all` includes all of the above. Each target only requires Docker; no host toolchain changes are needed.

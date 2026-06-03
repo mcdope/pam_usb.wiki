@@ -17,7 +17,7 @@ The secrets you need to provide, either at personal or organization level (dont 
 
 A `Gate` job runs first on GitHub's free runner (`make` + `make test`). The expensive packaging and cross-arch functional test jobs only start if the Gate passes — so a broken build never consumes custom runner resources.
 
-The packaging workflow also runs **QEMU cross-arch functional tests** for arm64, armhf, ppc64el, and riscv64. These require pre-provisioned golden images on your CI runner (see [Cross-architecture QEMU functional tests](#cross-architecture-qemu-functional-tests) below). If the images are missing, those jobs fail fast (< 30 s) rather than wasting time on a build.
+The packaging workflow also runs **QEMU cross-arch functional tests** for arm64 and armhf. These require pre-provisioned golden images on your CI runner (see [Cross-architecture QEMU functional tests](#cross-architecture-qemu-functional-tests) below). If the images are missing, those jobs fail fast (< 30 s) rather than wasting time on a build.
 
 Additionally the environment used to run the testsuite should have a nopasswd sudoers config to allow the user used to execute the tests can do the required actions. I'm using this config, saved as `/etc/sudoers.d/somefilename`:
 
@@ -131,7 +131,7 @@ Tests are intended to run in a clean environment. The GitHub Actions workflow ha
 
 > **Availability:** Cross-architecture builds and QEMU functional tests are available from **v0.9.3** onwards.
 
-The QEMU functional tests boot a full Ubuntu 22.04 Jammy cloud image under QEMU system emulation, install the built `.deb`, and run the complete `run-tests.sh` suite (vfat / ext4 / exfat iterations) inside the VM. They cover arm64, armhf, ppc64el, and riscv64.
+The QEMU functional tests boot a full Ubuntu 22.04 Jammy cloud image under QEMU system emulation, install the built `.deb`, and run the complete `run-tests.sh` suite (vfat / ext4 / exfat iterations) inside the VM. They cover arm64 and armhf.
 
 In CI these run as `FunctionalTest-{arch}` jobs inside the packaging workflow, gated on the corresponding `Debian-{arch}` job passing and reusing its already-built `.deb` artifact.
 
@@ -143,8 +143,6 @@ Install the required QEMU packages:
 sudo apt install \
   qemu-system-arm qemu-efi-aarch64 \
   qemu-efi-arm u-boot-qemu \
-  qemu-system-ppc qemu-utils \
-  qemu-system-misc \
   cloud-image-utils
 ```
 
@@ -164,7 +162,7 @@ Key facts:
 make provision-qemu-images
 ```
 
-Runs arm64 → armhf → ppc64el → riscv64 **sequentially** (parallel provisioning causes QEMU OOM on the runner). Already-current images are skipped instantly (< 1 s each). A full first-time provision takes ~60–90 min per arch; subsequent test-run boots take < 2 min via a throw-away CoW overlay.
+Runs arm64 then armhf **sequentially** (parallel provisioning causes QEMU OOM on the runner). Already-current images are skipped instantly (< 1 s each). A full first-time provision takes ~60–90 min per arch; subsequent test-run boots take < 2 min via a throw-away CoW overlay.
 
 ## Fixing a corrupted image
 
@@ -177,7 +175,7 @@ make provision-qemu-images # reprovisioned from scratch
 
 ## Bumping PROVISION_VERSION
 
-Bump `PROVISION_VERSION` in `run-tests-in-qemu.sh` whenever the provisioned environment changes (packages, kernel modules, SSH key, etc.). After bumping:
+Each arch has its own `PROVISION_VERSION` set at the top of its `case` block in `run-tests-in-qemu.sh`. Bump only the arch(es) whose environment changed (packages, kernel modules, SSH key, etc.). After bumping:
 
 1. Run `make provision-qemu-images` on the CI runner
 2. Verify `tests/can-actually-be-used/run-tests-in-qemu.sh arm64 ...` passes locally or on the runner
@@ -187,7 +185,7 @@ Bump `PROVISION_VERSION` in `run-tests-in-qemu.sh` whenever the provisioned envi
 
 ```bash
 # Build the .deb for the target arch
-make build-debian-arm64    # or armhf, ppc64el, riscv64
+make build-debian-arm64    # or armhf
 
 # Boot QEMU VM and run full test suite inside it
 tests/can-actually-be-used/run-tests-in-qemu.sh arm64 .build/libpam-usb_*_arm64.deb
