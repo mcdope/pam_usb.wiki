@@ -17,7 +17,7 @@ The secrets you need to provide, either at personal or organization level (dont 
 
 A `Gate` job runs first on GitHub's free runner (`make` + `make test`). The expensive packaging and cross-arch functional test jobs only start if the Gate passes — so a broken build never consumes custom runner resources.
 
-The packaging workflow also runs **QEMU cross-arch functional tests** for arm64 and armhf. These require pre-provisioned golden images on your CI runner (see [Cross-architecture QEMU functional tests](#cross-architecture-qemu-functional-tests) below). If the images are missing, those jobs fail fast (< 30 s) rather than wasting time on a build.
+The packaging workflow also runs **QEMU cross-arch functional tests** for arm64 and armhf, but only on pushes to `master` (not on PRs). They are non-blocking (`continue-on-error: true`) — a QEMU failure shows as a warning in the GitHub UI but does not fail the overall workflow. These tests require pre-provisioned golden images on your CI runner (see [Cross-architecture QEMU functional tests](#cross-architecture-qemu-functional-tests) below). If the images are missing, those jobs fail fast (< 30 s).
 
 Additionally the environment used to run the testsuite should have a nopasswd sudoers config to allow the user used to execute the tests can do the required actions. I'm using this config, saved as `/etc/sudoers.d/somefilename`:
 
@@ -133,7 +133,7 @@ Tests are intended to run in a clean environment. The GitHub Actions workflow ha
 
 The QEMU functional tests boot a full Ubuntu 22.04 Jammy cloud image under QEMU system emulation, install the built `.deb`, and run the complete `run-tests.sh` suite (vfat / ext4 / exfat iterations) inside the VM. They cover arm64 and armhf.
 
-In CI these run as `FunctionalTest-{arch}` jobs inside the packaging workflow, gated on the corresponding `Debian-{arch}` job passing and reusing its already-built `.deb` artifact.
+In CI these run as `FunctionalTest-{arch}` jobs inside the packaging workflow, gated on the corresponding `Debian-{arch}` job passing and reusing its already-built `.deb` artifact. They only trigger on pushes to `master` (not PRs) and carry `continue-on-error: true`, so a QEMU instability does not fail the overall workflow.
 
 ## One-time setup on the CI runner
 
