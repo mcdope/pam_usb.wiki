@@ -249,7 +249,7 @@ Both must clear for authentication to proceed.
 |---|---|
 | **AnyDesk** | Process `anydesk` is running (any connection state) |
 | **VNC** (gnome-remote-desktop, x11vnc, Xvnc) | External ESTABLISHED connection on local TCP port 5900 **and** a matching VNC server process |
-| **RDP** (gnome-remote-desktop) | External ESTABLISHED connection on local TCP port 3389 **and** `gnome-remote-de` process running |
+| **RDP** (gnome-remote-desktop, xrdp) | External ESTABLISHED connection on local TCP port 3389 **and** a matching process (`gnome-remote-de`, `xrdp`) running |
 | **TeamViewer** | Outbound ESTABLISHED connection to remote TCP port 5938 **and** `TeamViewer_Desk` or `teamviewerd` process running |
 
 All checks use `/proc/net/tcp` (IPv4) and `/proc/net/tcp6` (IPv6). Loopback connections (`127.x.x.x`, `::1`) are never counted as external.
@@ -336,7 +336,7 @@ Virtual input device detected (possible remote desktop tool), denying.
 ```
 
 ```
-XRDP session detected, denying.
+XRDP session detected (<reason>), denying.
 ```
 
 The debug output will name the exact check that fired.
