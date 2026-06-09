@@ -14,8 +14,9 @@ version (ideally the latest) to be protected. Full write-ups (impact, affected
 versions, patches, credits) are available on the
 [GitHub Security Advisories page](https://github.com/mcdope/pam_usb/security/advisories).
 
-CVSS scores are v3.1 base scores as recorded on the advisory. A few low-severity
-advisories did not receive a CVE ID and are listed by their GHSA identifier.
+CVSS scores are v3.1 base scores as recorded on the advisory. Advisories scoring
+below CVSS 4.0 are not assigned a CVE (shown as `—` in the CVE column) and are
+referenced by their GHSA identifier.
 
 > **Note:** Additional advisories from later audit rounds are being prepared and
 > will be published together with the release that fixes them. Per our
@@ -37,7 +38,7 @@ advisories did not receive a CVE ID and are listed by their GHSA identifier.
 | CVE | GHSA | Severity | CVSS | Summary |
 |-----|------|----------|:----:|---------|
 | [CVE-2026-47269](https://github.com/mcdope/pam_usb/security/advisories/GHSA-jmmj-qhrq-w45g) | GHSA-jmmj-qhrq-w45g | High | 7.4 | `deny_remote` incorrectly classifies IPv4-mapped IPv6 remote connections as local |
-| *(CVE pending)* | GHSA-7cgr-4c38-59h2 | High | 7.4 | Local authentication check bypass via incorrect process ancestry and session identity parsing |
+| — | GHSA-7cgr-4c38-59h2 | High | 7.4 | Local authentication check bypass via incorrect process ancestry and session identity parsing |
 | [CVE-2026-47272](https://github.com/mcdope/pam_usb/security/advisories/GHSA-vx6f-rrqr-j87c) | GHSA-vx6f-rrqr-j87c | High | 7.1 | OTP pad authentication bypass via missing system pad check and uninitialized RNG buffer |
 | [CVE-2026-47273](https://github.com/mcdope/pam_usb/security/advisories/GHSA-vfj3-5h5v-6g93) | GHSA-vfj3-5h5v-6g93 | Medium | 6.5 | XPath injection via PAM-supplied identifiers in configuration queries |
 | [CVE-2026-47274](https://github.com/mcdope/pam_usb/security/advisories/GHSA-pp29-w28g-r9h9) | GHSA-pp29-w28g-r9h9 | Medium | 6.3 | Uncontrolled search path in the tools allows privilege escalation via `PATH` manipulation |
@@ -64,11 +65,11 @@ advisories did not receive a CVE ID and are listed by their GHSA identifier.
 | [CVE-2026-48985](https://github.com/mcdope/pam_usb/security/advisories/GHSA-7j6h-wfc2-mg5q) | GHSA-7j6h-wfc2-mg5q | Medium | 5.5 | NULL dereference crash in `pusb_is_loginctl_local` when `loginctl` returns an empty Remote field |
 | [CVE-2026-48986](https://github.com/mcdope/pam_usb/security/advisories/GHSA-h28h-9hc3-v595) | GHSA-h28h-9hc3-v595 | Medium | 4.7 | Infinite-loop DoS in the process-tree walk when the parent process exits during authentication |
 | [CVE-2026-48984](https://github.com/mcdope/pam_usb/security/advisories/GHSA-rmp6-wfrq-wrrc) | GHSA-rmp6-wfrq-wrrc | Medium | 4.7 | `xfree()` does not call `explicit_bzero` — sensitive cryptographic material may linger in freed heap |
-| *(CVE pending)* | GHSA-64g7-3jrm-4jc3 | Low | 3.6 | Missing `O_NOFOLLOW` in `evdev.c` allows symlink following when opening device nodes |
-| *(CVE pending)* | GHSA-vw5x-vxgv-fgxm | Low | 3.3 | `BUFSIZ` truncation in `pusb_get_process_envvar` may cause false-negative TMUX detection |
-| *(CVE pending)* | GHSA-xgfj-3wm2-gvx8 | Low | 2.5 | `fopen` without `O_CLOEXEC` in `process.c` leaks `/proc` file descriptors into `popen` children |
-| *(CVE pending)* | GHSA-rfcg-6wgv-77hw | Low | 1.9 | Integer overflow UB in `pusb_xpath_get_time()` via `atoi` and signed multiplication |
-| *(CVE pending)* | GHSA-chgp-j28w-mx9q | Low | 1.8 | Per-device config `<option>` elements were silently never applied during config parsing |
+| — | GHSA-64g7-3jrm-4jc3 | Low | 3.6 | Missing `O_NOFOLLOW` in `evdev.c` allows symlink following when opening device nodes |
+| — | GHSA-vw5x-vxgv-fgxm | Low | 3.3 | `BUFSIZ` truncation in `pusb_get_process_envvar` may cause false-negative TMUX detection |
+| — | GHSA-xgfj-3wm2-gvx8 | Low | 2.5 | `fopen` without `O_CLOEXEC` in `process.c` leaks `/proc` file descriptors into `popen` children |
+| — | GHSA-rfcg-6wgv-77hw | Low | 1.9 | Integer overflow UB in `pusb_xpath_get_time()` via `atoi` and signed multiplication |
+| — | GHSA-chgp-j28w-mx9q | Low | 1.8 | Per-device config `<option>` elements were silently never applied during config parsing |
 
 # Warning about XDMCP
 
