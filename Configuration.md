@@ -58,6 +58,12 @@ The syntax is the following:
 
 > **Boolean values** are case-sensitive. Only the exact strings `true` and `false` are accepted.
 
+> **`remote_desktop_check` and `/dev/input` access:** this check needs read access to
+> `/dev/input`. Since v0.9.3 packages install a setgid helper that handles this
+> automatically for non-root invocations (screen lockers, manual `pamusb-check` runs).
+> See [Troubleshooting](Troubleshooting#permission-errors-on-the-virtual-input-device-check-eacces--permission-denied)
+> if you see `EACCES`/"permission denied" in the debug log for this check.
+
 > **Option precedence:** Options defined in later scopes override those in earlier scopes.
 > The order is: `<defaults>` → `<users>` → `<services>`.
 > A user-level option overrides the global default; a service-level option overrides both.
